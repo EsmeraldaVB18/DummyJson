@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Producto</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">← Volver</a>
+
+  <div id="productDetail"></div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    fetch(`https://dummyjson.com/products/${id}`)
+      .then(res => res.json())
+      .then(prod => {
+        document.getElementById('productDetail').innerHTML = `
+          <div class="detail-container">
+            <div>
+              <img src="${prod.thumbnail}" alt="${prod.title}">
+            </div>
+            <div class="detail-info">
+              <h2>${prod.title}</h2>
+              <p><strong>Marca:</strong> ${prod.brand}</p>
+              <p><strong>Categoría:</strong> ${prod.category}</p>
+              <p>${prod.description}</p>
+              <p class="detail-price">$${prod.price}</p>
+              <p><strong>Stock disponible:</strong> ${prod.stock}</p>
+              <p><strong>Rating:</strong> ⭐ ${prod.rating}</p>
+            </div>
+          </div>
+        `;
+      });
+  </script>
+</body>
+</html>
